@@ -34,7 +34,6 @@ svg{width:100%;max-height:46vh;display:block}
 #hadiah{margin-top:16px;background:#fff8e7;color:#14213d;padding:12px 12px 18px;border-radius:8px;animation:muncul .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes muncul{from{transform:scale(.2) rotate(-12deg);opacity:0}}
 #foto{max-width:100%;max-height:65vh;display:block;margin:0 auto 10px;border-radius:4px}
-#kosong{aspect-ratio:3/4;display:grid;place-content:center;background:#dbe4f0;margin-bottom:10px;padding:20px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#santa{display:none}}
 </style>
 </head>
@@ -73,8 +72,7 @@ svg{width:100%;max-height:46vh;display:block}
     <button id="buka"><span aria-hidden="true">🎁</span> Klik di sini untuk membuka kado</button>
     <div class="kado" aria-hidden="true">🎁</div>
     <div id="hadiah" hidden>
-        <img src="images (4).jpeg" alt="balapan"></div>
-     
+      <img id="foto" alt="balapan" hidden>
       <p><b>Salam boyyah</b><br>Selamat Natal! 🤍</p>
     </div>
   </section>
@@ -95,7 +93,7 @@ svg{width:100%;max-height:46vh;display:block}
 
 <script>
 // Isi dengan path atau data URI foto kamu, misalnya "foto.jpg"
-const FOTO = "pict.jpeg";
+const FOTO = "images (4).jpeg";
 const $ = id => document.getElementById(id);
 
 for (let i = 0; i < 40; i++) {
@@ -169,7 +167,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && nya
 $('buka').onclick = () => {
   $('buka').hidden = true;
   document.querySelector('.kado').hidden = true;
-  if (FOTO) { $('foto').src = FOTO; $('foto').hidden = false; $('kosong').hidden = true; }
+  $('foto').src = FOTO; $('foto').hidden = false;
   $('hadiah').hidden = false;
   $('hadiah').scrollIntoView({behavior:'smooth'});
 };
